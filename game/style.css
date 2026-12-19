@@ -1,0 +1,38 @@
+/* Summit Circuit fills the window with a 16:9 stage; the canvas itself is
+   always 1280x720 logical pixels and CSS scales it, so the HUD layout and
+   screenshots never depend on the window size. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0a1a2c radial-gradient(120% 120% at 50% 0%, #173d5e 0%, #0a1a2c 62%);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(150, 210, 245, 0.25);
+  background: #79b4dd;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#fallback {
+  display: none;
+  color: #dceefb;
+  text-align: center;
+}
+
+.no-canvas #fallback { display: block; }
+.no-canvas #game { display: none; }
